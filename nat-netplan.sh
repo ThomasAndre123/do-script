@@ -270,6 +270,8 @@ case "$cmd" in
             rollback
             die "Apply failed."
         fi
+        # Allow networkd to install policy rules before probing routes.
+        sleep 5
         local_check=$(live_route 1.1.1.1 || true)
         public_check=$(live_route 1.1.1.1 from "$pub_probe_src" || true)
         if [[ " ${local_check%%$'\n'*} " != *" via $natgw dev $PRIV "* ||
